@@ -5,22 +5,24 @@
 
 </div>
 
-# Run and deploy your AI Studio app
+# NECTRA AI
 
-This contains everything you need to run your app locally.
+NECTRA AI is a static website built with React and TypeScript. The [development app](App.tsx) combines an interactive background, an ecosystem overview, tokenomics and a roadmap. Scrolling a section into view triggers its entrance animation and updates the background.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1rd8horhhKa21avBpeM8YZnvsNm7BfejU
+**To preview the published site**, use the [checksummed release](#serving-the-production-release) in `site/`. The development source produces a different navigation layout.
 
-## Run Locally
+## Run the development app
 
-**Prerequisites:**  Node.js
+With Node.js and npm installed, run these commands from the repository root.
 
+```sh
+npm install
+npm run dev
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Use `npm run build` and `npm run preview` to check a local Vite build. The static interface runs without a Gemini API key.
+
+[Original AI Studio project](https://ai.studio/apps/drive/1rd8horhhKa21avBpeM8YZnvsNm7BfejU)
 
 ## Serving the production release
 
@@ -28,7 +30,7 @@ The distributed website is in `site/`. It contains the HTML entry point, the bun
 
 The React/TypeScript project at the repository root is the development source. Its HTML loads Tailwind and fonts from external providers. The deployed CSS loads four local Rajdhani files for weights 400, 500, 600 and 700. The JavaScript bundle identifies React 19.2.0, within the development constraint `^19.2.0`.
 
-An isolated render of `components/Header.tsx` produced the text links About, Features, Ecosystem, Tokenomics and Roadmap. The release opened in Chromium produced Home, Roadmap, Tokenomics and Whitepaper. This difference also requires the production component source. The published revisions and available deployment copies supplied the eight release files, but no matching component revision, dependency lockfile or JavaScript source map. Use the checksummed `site/` directory to restore this version.
+An isolated render of `components/Header.tsx` produced the text links About, Features, Ecosystem, Tokenomics and Roadmap. The release opened in Chromium produced Home, Roadmap, Tokenomics and Whitepaper. The eight published files are available here. Reproducing the exact bundle from source would also require the matching component revision and dependency lockfile. The release includes no JavaScript source map. Use the checksummed `site/` directory to restore this version.
 
 ## Licensing
 
